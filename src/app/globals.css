@@ -1,0 +1,195 @@
+@import "tailwindcss";
+
+@theme {
+  --font-family-sans: var(--font-inter), sans-serif;
+  --font-family-display: var(--font-playfair), serif;
+  --font-family-arabic: var(--font-noto-arabic), sans-serif;
+
+  /* Brand Blue */
+  --color-brand-50: #eff4ff;
+  --color-brand-100: #dce8fd;
+  --color-brand-200: #b2ccfb;
+  --color-brand-300: #7aaaff;
+  --color-brand-400: #4a86f5;
+  --color-brand-500: #2563eb;
+  --color-brand-600: #1d4ed8;
+  --color-brand-700: #1e3a8a;
+  --color-brand-800: #1a3070;
+  --color-brand-900: #0f1f55;
+  --color-brand-950: #080f2e;
+
+  /* Gold */
+  --color-gold-300: #d4c048;
+  --color-gold-400: #c4a800;
+  --color-gold-500: #a89000;
+  --color-gold-600: #8a7500;
+  --color-gold-700: #6b5c00;
+
+  /* Neutral */
+  --color-neutral-50: #f8f9fc;
+  --color-neutral-100: #f1f3f9;
+  --color-neutral-200: #e4e8f0;
+  --color-neutral-300: #ced5e3;
+  --color-neutral-400: #9aa3b8;
+  --color-neutral-500: #6b7694;
+  --color-neutral-600: #4e5872;
+  --color-neutral-700: #3b4460;
+  --color-neutral-800: #252e4a;
+  --color-neutral-900: #141c35;
+  --color-neutral-950: #0a1022;
+
+  --animate-fade-up: fadeUp 0.6s ease-out forwards;
+  --animate-fade-in: fadeIn 0.4s ease-out forwards;
+}
+
+@keyframes fadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  0% {
+    opacity: 0;
+  }
+
+  100% {
+    opacity: 1;
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-white text-neutral-900 antialiased;
+    font-family: var(--font-inter), sans-serif;
+  }
+}
+
+@layer components {
+  .page-container {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  .section-padding {
+    @apply py-16 lg:py-24;
+  }
+
+  .hero-gradient {
+    background: linear-gradient(135deg, #080f2e 0%, #0f1f55 45%, #1e3a8a 100%);
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center gap-2 bg-brand-700 hover:bg-brand-800 text-white font-semibold px-6 py-3 rounded-lg transition-all duration-200 shadow-md hover:shadow-lg;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center gap-2 text-white font-semibold px-6 py-3 rounded-lg border border-white/30 transition-all duration-200 backdrop-blur-sm;
+    background-color: rgb(255 255 255 / 0.1);
+  }
+
+  .btn-secondary:hover {
+    background-color: rgb(255 255 255 / 0.2);
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center gap-2 border-2 border-brand-700 text-brand-700 hover:bg-brand-700 hover:text-white font-semibold px-6 py-3 rounded-lg transition-all duration-200;
+  }
+
+  .card {
+    @apply bg-white rounded-2xl shadow-sm border border-neutral-100 hover:shadow-md transition-shadow duration-300;
+  }
+
+  .section-title {
+    @apply font-bold text-neutral-900;
+    font-family: var(--font-playfair), serif;
+    font-size: clamp(1.75rem, 3vw, 2.25rem);
+  }
+
+  .section-subtitle {
+    @apply text-lg text-neutral-500 max-w-2xl;
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-1 px-3 py-1 rounded-full text-sm font-medium;
+  }
+
+  .badge-blue {
+    @apply bg-brand-50 text-brand-700 border border-brand-200;
+  }
+
+  .badge-green {
+    @apply bg-emerald-50 text-emerald-700 border border-emerald-200;
+  }
+
+  .badge-amber {
+    @apply bg-amber-50 text-amber-700 border border-amber-200;
+  }
+
+  .badge-gray {
+    @apply bg-neutral-100 text-neutral-600 border border-neutral-200;
+  }
+
+  .page-hero {
+    @apply text-white py-20 lg:py-28;
+    background: linear-gradient(135deg, #080f2e 0%, #0f1f55 45%, #1e3a8a 100%);
+  }
+
+  .gold-divider {
+    @apply w-16 h-1 rounded-full;
+    background-color: #c4a800;
+  }
+}
+
+@layer utilities {
+  .stagger-children>* {
+    opacity: 0;
+    animation: fadeUp 0.6s ease-out forwards;
+  }
+
+  .stagger-children>*:nth-child(1) {
+    animation-delay: 0.1s;
+  }
+
+  .stagger-children>*:nth-child(2) {
+    animation-delay: 0.2s;
+  }
+
+  .stagger-children>*:nth-child(3) {
+    animation-delay: 0.3s;
+  }
+
+  .stagger-children>*:nth-child(4) {
+    animation-delay: 0.4s;
+  }
+
+  .font-display {
+    font-family: var(--font-playfair), serif;
+  }
+
+  .font-arabic {
+    font-family: var(--font-noto-arabic), sans-serif;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f3f9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1e3a8a;
+  border-radius: 3px;
+}
